@@ -1,0 +1,337 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "general-page",
+            "footer-page",
+            "context-page",
+            "menu-editor-page"
+        ],
+        "general-page": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "appearance-section",
+                "behavior-section"
+            ]
+        },
+        "footer-page": {
+            "type": "page",
+            "title": "Footer Buttons",
+            "sections": [
+                "footer-section"
+            ]
+        },
+        "context-page": {
+            "type": "page",
+            "title": "Context Menu",
+            "sections": [
+                "context-section"
+            ]
+        },
+        "appearance-section": {
+            "type": "section",
+            "title": "Panel & Menu Appearance",
+            "keys": [
+                "open-icon-grid-button",
+                "menu-icon",
+                "menu-icon-size",
+                "menu-label",
+                "scroll-height",
+                "pinned-icon-size",
+                "all-apps-icon-size",
+                "all-apps-edge-fade",
+                "menu-position",
+                "menu-offset-x"
+            ]
+        },
+        "behavior-section": {
+            "type": "section",
+            "title": "Keyboard & Shortcuts",
+            "keys": [
+                "overlay-key"
+            ]
+        },
+        "footer-section": {
+            "type": "section",
+            "title": "Buttons Beside Power Menu",
+            "keys": [
+                "show-places",
+                "show-preferred-terminal",
+                "add-footer-app-button",
+                "footer-quick-items"
+            ]
+        },
+        "context-section": {
+            "type": "section",
+            "title": "Panel Right-Click Menu Items",
+            "keys": [
+                "show-menu-editor",
+                "add-app-button",
+                "custom-context-items"
+            ]
+        },
+        "menu-editor-page": {
+            "type": "page",
+            "title": "Menu Editor",
+            "sections": [
+                "menu-editor-section"
+            ]
+        },
+        "menu-editor-section": {
+            "type": "section",
+            "title": "Application Menu Structure",
+            "keys": [
+                "open-menu-editor-button"
+            ]
+        }
+    },
+    "menu-icon": {
+        "type": "iconfilechooser",
+        "default": "view-grid-symbolic",
+        "description": "Panel icon",
+        "value": "linuxmint-logo-ring-symbolic"
+    },
+    "menu-icon-size": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 96,
+        "step": 2,
+        "units": "pixels (0 = auto)",
+        "description": "Panel icon size",
+        "value": 30
+    },
+    "menu-label": {
+        "type": "entry",
+        "default": "",
+        "description": "Panel text label (leave blank for icon only)",
+        "value": ""
+    },
+    "scroll-height": {
+        "type": "spinbutton",
+        "default": 420,
+        "min": 280,
+        "max": 750,
+        "step": 10,
+        "units": "pixels",
+        "description": "Menu content area height",
+        "value": 470
+    },
+    "overlay-key": {
+        "type": "keybinding",
+        "default": "Super_L",
+        "description": "Keyboard shortcut to open/close the menu",
+        "value": "Super_L"
+    },
+    "show-places": {
+        "type": "switch",
+        "default": true,
+        "description": "Show quick action buttons beside the power button",
+        "value": true
+    },
+    "show-preferred-terminal": {
+        "type": "switch",
+        "default": true,
+        "description": "Show preferred Terminal button",
+        "tooltip": "Automatically detects the Preferred Applications terminal from System Settings and adds a quick-launch button in the footer",
+        "value": true
+    },
+    "add-footer-app-button": {
+        "type": "button",
+        "description": "Search and add an installed application...",
+        "callback": "_openFooterAppPicker"
+    },
+    "footer-quick-items": {
+        "type": "list",
+        "description": "Footer quick buttons (tooltip, icon name, command)",
+        "columns": [
+            {
+                "id": "label",
+                "title": "Tooltip",
+                "type": "string"
+            },
+            {
+                "id": "icon",
+                "title": "Icon Name",
+                "type": "string",
+                "default": "application-x-executable-symbolic"
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string"
+            }
+        ],
+        "default": [
+            {
+                "label": "Home Folder",
+                "icon": "user-home-symbolic",
+                "command": "xdg-open \"$HOME\""
+            },
+            {
+                "label": "Documents",
+                "icon": "folder-documents-symbolic",
+                "command": "sh -c 'xdg-open \"$(xdg-user-dir DOCUMENTS)\"'"
+            },
+            {
+                "label": "Downloads",
+                "icon": "folder-download-symbolic",
+                "command": "sh -c 'xdg-open \"$(xdg-user-dir DOWNLOAD)\"'"
+            },
+            {
+                "label": "System Settings",
+                "icon": "preferences-system-symbolic",
+                "command": "cinnamon-settings"
+            }
+        ],
+        "value": [
+            {
+                "label": "Home Folder",
+                "icon": "user-home-symbolic",
+                "command": "xdg-open \"$HOME\""
+            },
+            {
+                "label": "Documents",
+                "icon": "folder-documents-symbolic",
+                "command": "sh -c 'xdg-open \"$(xdg-user-dir DOCUMENTS)\"'"
+            },
+            {
+                "label": "Downloads",
+                "icon": "folder-download-symbolic",
+                "command": "sh -c 'xdg-open \"$(xdg-user-dir DOWNLOAD)\"'"
+            },
+            {
+                "label": "System Settings",
+                "icon": "preferences-system-symbolic",
+                "command": "cinnamon-settings"
+            }
+        ]
+    },
+    "show-menu-editor": {
+        "type": "switch",
+        "default": true,
+        "description": "Show 'Edit menu' option",
+        "value": true
+    },
+    "add-app-button": {
+        "type": "button",
+        "description": "Search and add an installed application...",
+        "callback": "_openAppPicker"
+    },
+    "custom-context-items": {
+        "type": "list",
+        "description": "Custom right-click menu entries",
+        "columns": [
+            {
+                "id": "label",
+                "title": "Label",
+                "type": "string"
+            },
+            {
+                "id": "icon",
+                "title": "Icon Name",
+                "type": "string",
+                "default": "utilities-terminal-symbolic"
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string"
+            }
+        ],
+        "default": [
+            {
+                "label": "System Settings",
+                "icon": "preferences-system-symbolic",
+                "command": "cinnamon-settings"
+            },
+            {
+                "label": "Terminal",
+                "icon": "utilities-terminal-symbolic",
+                "command": "x-terminal-emulator"
+            }
+        ],
+        "value": [
+            {
+                "label": "System Settings",
+                "icon": "preferences-system-symbolic",
+                "command": "cinnamon-settings"
+            },
+            {
+                "label": "Terminal",
+                "icon": "utilities-terminal-symbolic",
+                "command": "x-terminal-emulator"
+            },
+            {
+                "label": "Task Manager",
+                "icon": "tmog-task-manager",
+                "command": "tmog-task-manager"
+            }
+        ]
+    },
+    "pinned-icon-size": {
+        "type": "spinbutton",
+        "default": 36,
+        "min": 16,
+        "max": 64,
+        "step": 2,
+        "units": "pixels",
+        "description": "Pinned apps icon size",
+        "value": 36
+    },
+    "all-apps-icon-size": {
+        "type": "spinbutton",
+        "default": 24,
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "units": "pixels",
+        "description": "All apps & search icon size",
+        "value": 36
+    },
+    "open-menu-editor-button": {
+        "type": "button",
+        "description": "Open the menu editor",
+        "callback": "_openMenuEditor"
+    },
+    "all-apps-edge-fade": {
+        "type": "switch",
+        "default": true,
+        "description": "Fade application rows at the top and bottom edges of All apps",
+        "value": true
+    },
+    "menu-position": {
+        "type": "combobox",
+        "default": "panel-icon",
+        "options": {
+            "Follow Panel Icon (Default)": "panel-icon",
+            "Screen Left (Windows 10 / Classic)": "screen-left",
+            "Screen Center (Windows 11)": "screen-center",
+            "Screen Right": "screen-right"
+        },
+        "description": "Menu popup position",
+        "value": "screen-center"
+    },
+    "menu-offset-x": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": -500,
+        "max": 500,
+        "step": 4,
+        "units": "pixels",
+        "description": "Horizontal position offset",
+        "value": 2.0
+    },
+    "open-icon-grid-button": {
+        "type": "button",
+        "description": "Browse Bundled Icons (Grid Preview)...",
+        "callback": "_openIconGridPicker"
+    },
+    "panel-icon-preset": {
+        "type": "generic",
+        "default": "icon-app-launcher-symbolic.svg",
+        "value": "distro-linuxmint-symbolic.svg"
+    },
+    "__md5__": "097e872dfd98979527a19cb46ee368a8"
+}

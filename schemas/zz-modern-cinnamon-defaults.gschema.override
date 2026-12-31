@@ -1,0 +1,20 @@
+[org.cinnamon]
+# Enabled applets and their panel zone positions
+enabled-applets=['panel1:left:0:fluent-weather@tylerlmelton:54', 'panel1:center:0:eleven-menu@tylerlmelton:43', 'panel1:center:1:fluent-window-list@tylerlmelton:28', 'panel1:right:0:removable-drives@cinnamon.org:53', 'panel1:right:1:cinnamon-clipboard-history@tylerlmelton:52', 'panel1:right:2:CinnaTileApplet@tylerlmelton:41', 'panel1:right:3:notifications@cinnamon.org:5', 'panel1:right:4:fluent-tray-and-controls@tylerlmelton:34', 'panel1:right:5:fluent-calendar-and-notifications@tylerlmelton:51', 'panel1:right:6:cornerbar@cinnamon.org:14']
+
+# Enabled extensions
+enabled-extensions=['RoundedCorners@klangman', 'TilingCinnamon@tylerlmelton', 'CinnaTile@tylerlmelton', 'shake-cursor@tylerlmelton']
+
+# Next applet instance ID (matches highest instance ID in enabled-applets)
+next-applet-id=54
+
+# Panel layout and sizing
+panels-enabled=['1:0:bottom']
+panels-height=['1:44', '2:40']
+panels-autohide=['1:false', '2:false']
+panels-hide-delay=['1:0', '2:0']
+panels-show-delay=['1:0', '2:0']
+panel-zone-icon-sizes='[{"panelId":1,"left":0,"center":0,"right":24}]'
+panel-zone-symbolic-icon-sizes='[{"panelId":1,"left":28,"center":28,"right":16}]'
+panel-zone-text-sizes='[{"panelId":1,"left":0,"center":0,"right":0}]'
+panel-edit-mode=false

@@ -1,0 +1,26 @@
+Source: modern-cinnamon-defaults
+Section: x11
+Priority: optional
+Maintainer: Tyler Melton <tylerlmelton@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/tylerlmelton/modern-cinnamon-defaults
+Vcs-Browser: https://github.com/tylerlmelton/modern-cinnamon-defaults
+Vcs-Git: https://github.com/tylerlmelton/modern-cinnamon-defaults.git
+Rules-Requires-Root: no
+
+Package: modern-cinnamon-defaults
+Architecture: all
+Depends:
+ cinnamon,
+ dconf-cli,
+ ${misc:Depends}
+Description: Modern Cinnamon desktop defaults, panel layout, and spice settings
+ Provides a curated modern Cinnamon desktop configuration including:
+  - GSettings schema overrides for the default panel layout, sizing, and
+    enabled applets and extensions.
+  - Preconfigured JSON settings for all enabled Cinnamon applets and
+    extensions installed to /etc/skel for new users and /usr/share for
+    existing users.
+  - The modern-cinnamon-defaults-apply helper utility to apply the layout
+    and spice defaults to an existing user account with automatic backups.

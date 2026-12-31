@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -d "$SCRIPT_DIR/../spices" && -f "$SCRIPT_DIR/../dconf/panel-layout.dconf" ]]; then
+    DATA_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+else
+    DATA_DIR="/usr/share/modern-cinnamon-defaults"
+fi
+
+SPICES_SRC="$DATA_DIR/spices"
+DCONF_SRC="$DATA_DIR/dconf/panel-layout.dconf"
+SPICES_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/spices"
+BACKUP_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/modern-cinnamon-defaults/backups"
+
+DRY_RUN=0
+DO_BACKUP=1
+APPLY_SPICES=1
+APPLY_LAYOUT=1
+RESTART_CINNAMON=0
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [OPTIONS]
+
+Apply Modern Cinnamon Defaults (panel layout, enabled applets/extensions, and
+spice configuration files) to the current user's Cinnamon desktop.
+
+Options:
+  --dry-run       Show what would be done without making changes
+  --spices-only   Only copy applet and extension JSON configuration files
+  --layout-only   Only apply dconf panel layout and enabled spices list
+  --no-backup     Skip backing up existing settings before applying
+  --restart       Restart Cinnamon after applying (X11 sessions)
+  -h, --help      Show this help message
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run)      DRY_RUN=1 ;;
+        --spices-only)  APPLY_LAYOUT=0 ;;
+        --layout-only)  APPLY_SPICES=0 ;;
+        --no-backup)    DO_BACKUP=0 ;;
+        --restart)      RESTART_CINNAMON=1 ;;
+        -h|--help)      usage; exit 0 ;;
+        *)
+            echo "Error: Unknown option: $1" >&2
+            usage >&2
+            exit 1
+            ;;
+    esac
+    shift
+done
+
+if [[ $EUID -eq 0 ]]; then
+    echo "Error: Do not run this command as root. Run it as your desktop user." >&2
+    exit 1
+fi
+
+if [[ ! -d "$SPICES_SRC" || ! -f "$DCONF_SRC" ]]; then
+    echo "Error: Could not locate Modern Cinnamon Defaults data in $DATA_DIR" >&2
+    exit 1
+fi
+
+if [[ $DO_BACKUP -eq 1 ]]; then
+    TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
+    BACKUP_DIR="$BACKUP_ROOT/$TIMESTAMP"
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "[dry-run] Would create backup in: $BACKUP_DIR"
+    else
+        mkdir -p "$BACKUP_DIR"
+        if command -v dconf >/dev/null 2>&1; then
+            dconf dump /org/cinnamon/ > "$BACKUP_DIR/cinnamon.dconf" || true
+        fi
+        if [[ -d "$SPICES_DEST" ]]; then
+            cp -a "$SPICES_DEST" "$BACKUP_DIR/spices"
+        fi
+        echo "Backed up current settings to: $BACKUP_DIR"
+    fi
+fi
+
+if [[ $APPLY_SPICES -eq 1 ]]; then
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "[dry-run] Would copy spice configs from $SPICES_SRC to $SPICES_DEST"
+    else
+        mkdir -p "$SPICES_DEST"
+        for spice_dir in "$SPICES_SRC"/*; do
+            [[ -d "$spice_dir" ]] || continue
+            uuid="$(basename "$spice_dir")"
+            mkdir -p "$SPICES_DEST/$uuid"
+            cp -a "$spice_dir/." "$SPICES_DEST/$uuid/"
+        done
+        echo "Applied spice configurations to $SPICES_DEST"
+    fi
+fi
+
+if [[ $APPLY_LAYOUT -eq 1 ]]; then
+    if ! command -v dconf >/dev/null 2>&1; then
+        echo "Error: dconf command not found. Install dconf-cli and retry." >&2
+        exit 1
+    fi
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "[dry-run] Would load $DCONF_SRC into /org/cinnamon/"
+    else
+        dconf load /org/cinnamon/ < "$DCONF_SRC"
+        echo "Applied panel layout and enabled applets/extensions via dconf."
+    fi
+fi
+
+if [[ $RESTART_CINNAMON -eq 1 ]]; then
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "[dry-run] Would restart Cinnamon"
+    else
+        echo "Restarting Cinnamon..."
+        nohup cinnamon --replace >/dev/null 2>&1 &
+    fi
+elif [[ $DRY_RUN -eq 0 ]]; then
+    echo "Done. Log out and back in (or run 'cinnamon --replace &') to apply all changes."
+fi

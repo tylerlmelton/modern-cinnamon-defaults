@@ -1,0 +1,10 @@
+modern-cinnamon-defaults (0.1.0) resolute; urgency=medium
+
+  * Initial release.
+  * Add GSettings schema override for modern Cinnamon panel layout and
+    enabled applets and extensions.
+  * Add preconfigured spice JSON settings for all enabled applets and
+    extensions.
+  * Add modern-cinnamon-defaults-apply utility for existing users.
+
+ -- Tyler Melton <tylerlmelton@gmail.com>  Thu, 31 Dec 2026 17:40:00 -0600

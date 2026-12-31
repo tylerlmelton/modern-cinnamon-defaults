@@ -1,0 +1,80 @@
+{
+    "header-appearance": {
+        "type": "header",
+        "description": "Appearance"
+    },
+    "max-scale": {
+        "type": "scale",
+        "description": "Maximum cursor scale",
+        "tooltip": "Maximum enlargement multiplier when shaking vigorously",
+        "default": 8,
+        "min": 1.5,
+        "max": 16,
+        "step": 0.5,
+        "value": 16
+    },
+    "cursor-style": {
+        "type": "combobox",
+        "description": "Cursor rendering style",
+        "tooltip": "High-res theme pointer loads the largest crisp bitmap from your active cursor theme; Live active cursor mirrors whatever cursor shape is currently shown (I-beam, hand, etc.)",
+        "default": "highres",
+        "options": {
+            "High-res theme pointer (crisp)": "highres",
+            "Live active cursor": "live"
+        },
+        "value": "highres"
+    },
+    "header-behavior": {
+        "type": "header",
+        "description": "Shake Detection & Animation"
+    },
+    "sensitivity": {
+        "type": "scale",
+        "description": "Shake sensitivity",
+        "tooltip": "Higher values make the cursor enlarge with gentler shakes",
+        "default": 5,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "value": 7.0
+    },
+    "hold-duration": {
+        "type": "spinbutton",
+        "description": "Hold duration",
+        "tooltip": "How long the cursor stays enlarged after you stop shaking",
+        "default": 350,
+        "min": 100,
+        "max": 1500,
+        "step": 50,
+        "units": "ms",
+        "value": 350
+    },
+    "grow-speed": {
+        "type": "scale",
+        "description": "Growth speed",
+        "tooltip": "How steadily the cursor grows as you keep shaking (lower = slower, more gradual climb)",
+        "default": 4,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "value": 5
+    },
+    "shrink-speed": {
+        "type": "scale",
+        "description": "Shrink speed",
+        "tooltip": "How quickly the cursor shrinks back to normal size",
+        "default": 5,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "value": 5
+    },
+    "ignore-while-pressed": {
+        "type": "switch",
+        "description": "Ignore while a mouse button is held",
+        "tooltip": "Prevents enlarging the cursor while dragging, drawing, or selecting text",
+        "default": true,
+        "value": true
+    },
+    "__md5__": "d095d00ec8f8c2a297da20615f3351e0"
+}
