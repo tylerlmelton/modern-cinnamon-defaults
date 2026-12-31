@@ -1,4 +1,4 @@
-modern-cinnamon-defaults (0.1.0) resolute; urgency=medium
+modern-cinnamon-defaults (1.0.0) resolute; urgency=medium
 
   * Initial release.
   * Add GSettings schema override for modern Cinnamon panel layout and
