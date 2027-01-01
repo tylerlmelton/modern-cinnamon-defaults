@@ -52,6 +52,8 @@ Useful options:
 - `modern-cinnamon-defaults-apply --dry-run` — preview changes without modifying anything
 - `modern-cinnamon-defaults-apply --spices-only` — copy spice JSON configs only
 - `modern-cinnamon-defaults-apply --layout-only` — apply `dconf` panel layout and enabled spices only
+- `modern-cinnamon-defaults-apply --once` — skip if already applied for this user (uses `~/.config/modern-cinnamon-defaults/.applied`)
+- `modern-cinnamon-defaults-apply --force` — re-apply even if the `--once` stamp file already exists
 - `modern-cinnamon-defaults-apply --restart` — restart Cinnamon after applying
 
 ## Building & Uploading to Launchpad PPA

@@ -11,13 +11,17 @@ fi
 SPICES_SRC="$DATA_DIR/spices"
 DCONF_SRC="$DATA_DIR/dconf/panel-layout.dconf"
 SPICES_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/spices"
-BACKUP_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/modern-cinnamon-defaults/backups"
+STATE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/modern-cinnamon-defaults"
+BACKUP_ROOT="$STATE_DIR/backups"
+STAMP_FILE="$STATE_DIR/.applied"
 
 DRY_RUN=0
 DO_BACKUP=1
 APPLY_SPICES=1
 APPLY_LAYOUT=1
 RESTART_CINNAMON=0
+RUN_ONCE=0
+FORCE_APPLY=0
 
 usage() {
     cat <<EOF
@@ -31,6 +35,8 @@ Options:
   --spices-only   Only copy applet and extension JSON configuration files
   --layout-only   Only apply dconf panel layout and enabled spices list
   --no-backup     Skip backing up existing settings before applying
+  --once          Skip if defaults were already applied for this user
+  --force         Apply even if the --once stamp file already exists
   --restart       Restart Cinnamon after applying (X11 sessions)
   -h, --help      Show this help message
 EOF
@@ -42,6 +48,8 @@ while [[ $# -gt 0 ]]; do
         --spices-only)  APPLY_LAYOUT=0 ;;
         --layout-only)  APPLY_SPICES=0 ;;
         --no-backup)    DO_BACKUP=0 ;;
+        --once)         RUN_ONCE=1 ;;
+        --force)        FORCE_APPLY=1 ;;
         --restart)      RESTART_CINNAMON=1 ;;
         -h|--help)      usage; exit 0 ;;
         *)
@@ -61,6 +69,11 @@ fi
 if [[ ! -d "$SPICES_SRC" || ! -f "$DCONF_SRC" ]]; then
     echo "Error: Could not locate Modern Cinnamon Defaults data in $DATA_DIR" >&2
     exit 1
+fi
+
+if [[ $RUN_ONCE -eq 1 && $FORCE_APPLY -eq 0 && -f "$STAMP_FILE" ]]; then
+    echo "Modern Cinnamon Defaults already applied (stamp: $STAMP_FILE). Use --force to re-apply."
+    exit 0
 fi
 
 if [[ $DO_BACKUP -eq 1 ]]; then
@@ -106,6 +119,11 @@ if [[ $APPLY_LAYOUT -eq 1 ]]; then
         dconf load /org/cinnamon/ < "$DCONF_SRC"
         echo "Applied panel layout and enabled applets/extensions via dconf."
     fi
+fi
+
+if [[ $DRY_RUN -eq 0 ]]; then
+    mkdir -p "$STATE_DIR"
+    date -u +"%Y-%m-%dT%H:%M:%SZ" > "$STAMP_FILE"
 fi
 
 if [[ $RESTART_CINNAMON -eq 1 ]]; then
