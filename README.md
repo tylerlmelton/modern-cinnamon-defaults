@@ -31,6 +31,7 @@ Curated default Cinnamon desktop configuration providing a modern bottom-panel l
 - `TilingCinnamon@tylerlmelton`
 - `CinnaTile@tylerlmelton`
 - `shake-cursor@tylerlmelton`
+- `CinnaFrost@tylerlmelton`
 
 ## Installation
 

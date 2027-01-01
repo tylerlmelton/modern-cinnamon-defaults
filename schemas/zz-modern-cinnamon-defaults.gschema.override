@@ -3,7 +3,7 @@
 enabled-applets=['panel1:left:0:fluent-weather@tylerlmelton:54', 'panel1:center:0:eleven-menu@tylerlmelton:43', 'panel1:center:1:fluent-window-list@tylerlmelton:28', 'panel1:right:0:removable-drives@cinnamon.org:53', 'panel1:right:1:cinnamon-clipboard-history@tylerlmelton:52', 'panel1:right:2:CinnaTileApplet@tylerlmelton:41', 'panel1:right:3:notifications@cinnamon.org:5', 'panel1:right:4:fluent-tray-and-controls@tylerlmelton:34', 'panel1:right:5:fluent-calendar-and-notifications@tylerlmelton:51', 'panel1:right:6:cornerbar@cinnamon.org:14']
 
 # Enabled extensions
-enabled-extensions=['RoundedCorners@klangman', 'TilingCinnamon@tylerlmelton', 'CinnaTile@tylerlmelton', 'shake-cursor@tylerlmelton']
+enabled-extensions=['RoundedCorners@klangman', 'TilingCinnamon@tylerlmelton', 'CinnaTile@tylerlmelton', 'shake-cursor@tylerlmelton', 'CinnaFrost@tylerlmelton']
 
 # Next applet instance ID (matches highest instance ID in enabled-applets)
 next-applet-id=54
