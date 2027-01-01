@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Capture currently enabled Cinnamon applets, extensions, panel layout, and
-# spice configuration files from the active desktop user into this repository.
+# Capture currently enabled Cinnamon applets, extensions, panel layout,
+# theme settings, and spice configuration files from the active desktop user.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SPICES_SRC="${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/spices"
 SPICES_DEST="$REPO_ROOT/spices"
 SCHEMA_FILE="$REPO_ROOT/schemas/zz-modern-cinnamon-defaults.gschema.override"
 DCONF_FILE="$REPO_ROOT/dconf/panel-layout.dconf"
+THEME_DCONF_FILE="$REPO_ROOT/dconf/theme.dconf"
 
 if ! command -v dconf >/dev/null 2>&1; then
     echo "Error: dconf is required." >&2
@@ -30,6 +31,23 @@ KEYS=(
     panels-show-delay
 )
 
+write_section() {
+    local schema="$1"
+    local dconf_prefix="$2"
+    shift 2
+    local out=""
+    for key in "$@"; do
+        local val
+        val="$(dconf read "${dconf_prefix}/${key}")"
+        if [[ -n "$val" ]]; then
+            out+="${key}=${val}"$'\n'
+        fi
+    done
+    if [[ -n "$out" ]]; then
+        printf '\n[%s]\n%s' "$schema" "$out"
+    fi
+}
+
 mkdir -p "$(dirname "$SCHEMA_FILE")" "$(dirname "$DCONF_FILE")"
 
 {
@@ -40,6 +58,11 @@ mkdir -p "$(dirname "$SCHEMA_FILE")" "$(dirname "$DCONF_FILE")"
             echo "${key}=${val}"
         fi
     done
+    write_section "org.cinnamon.theme" "/org/cinnamon/theme" name
+    write_section "org.cinnamon.desktop.interface" "/org/cinnamon/desktop/interface" gtk-theme icon-theme cursor-theme
+    write_section "org.cinnamon.desktop.wm.preferences" "/org/cinnamon/desktop/wm/preferences" theme
+    write_section "org.gnome.desktop.interface" "/org/gnome/desktop/interface" gtk-theme icon-theme cursor-theme color-scheme
+    write_section "org.x.apps.portal" "/org/x/apps/portal" color-scheme
 } > "$SCHEMA_FILE"
 
 {
@@ -51,6 +74,14 @@ mkdir -p "$(dirname "$SCHEMA_FILE")" "$(dirname "$DCONF_FILE")"
         fi
     done
 } > "$DCONF_FILE"
+
+{
+    write_section "org/cinnamon/theme" "/org/cinnamon/theme" name
+    write_section "org/cinnamon/desktop/interface" "/org/cinnamon/desktop/interface" gtk-theme icon-theme cursor-theme
+    write_section "org/cinnamon/desktop/wm/preferences" "/org/cinnamon/desktop/wm/preferences" theme
+    write_section "org/gnome/desktop/interface" "/org/gnome/desktop/interface" gtk-theme icon-theme cursor-theme color-scheme
+    write_section "org/x/apps/portal" "/org/x/apps/portal" color-scheme
+} | sed '1{/^$/d;}' > "$THEME_DCONF_FILE"
 
 # Extract enabled applet and extension UUIDs and copy their spice configs
 rm -rf "$SPICES_DEST"
@@ -89,5 +120,6 @@ echo ""
 echo "Updated:"
 echo "  - $SCHEMA_FILE"
 echo "  - $DCONF_FILE"
+echo "  - $THEME_DCONF_FILE"
 echo "  - $SPICES_DEST/"
 echo "Remember to review 'git diff' for personal paths, API keys, or coordinates before committing."

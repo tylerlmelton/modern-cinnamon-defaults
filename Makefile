@@ -18,6 +18,7 @@ install:
 
 	install -d "$(DESTDIR)$(DATADIR)/dconf"
 	install -m 0644 dconf/panel-layout.dconf "$(DESTDIR)$(DATADIR)/dconf/"
+	install -m 0644 dconf/theme.dconf "$(DESTDIR)$(DATADIR)/dconf/"
 
 	install -d "$(DESTDIR)$(DATADIR)/spices"
 	cp -a spices/. "$(DESTDIR)$(DATADIR)/spices/"
@@ -52,7 +53,7 @@ check:
 	@if command -v glib-compile-schemas >/dev/null 2>&1 && [ -f /usr/share/glib-2.0/schemas/org.cinnamon.gschema.xml ]; then \
 		tmp=$$(mktemp -d); \
 		trap 'rm -rf "$$tmp"' EXIT; \
-		cp /usr/share/glib-2.0/schemas/org.cinnamon.gschema.xml "$$tmp/"; \
+		cp /usr/share/glib-2.0/schemas/*.xml "$$tmp/"; \
 		cp schemas/zz-modern-cinnamon-defaults.gschema.override "$$tmp/"; \
 		glib-compile-schemas --strict --dry-run "$$tmp"; \
 		echo "GSettings schema override validated cleanly."; \

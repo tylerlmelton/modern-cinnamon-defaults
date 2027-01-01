@@ -1,3 +1,15 @@
+modern-cinnamon-defaults (1.0.3) resolute; urgency=medium
+
+  * Set consistent all-dark desktop theming (Mint-Y-Dark-Teal for Cinnamon,
+    GTK, and WM plus prefer-dark for GNOME interface and XApp portal) in both
+    the GSettings schema override and dconf/theme.dconf so tray icons render
+    as white symbolic icons and popups stay consistently dark.
+  * Update modern-cinnamon-defaults-apply to apply and back up theme settings
+    (with --theme-only and --no-theme options) while preserving --once and
+    --force support.
+
+ -- Tyler Melton <tylerlmelton@gmail.com>  Thu, 31 Dec 2026 21:44:00 -0600
+
 modern-cinnamon-defaults (1.0.2) resolute; urgency=medium
 
   * Add --once and --force stamp-file support to modern-cinnamon-defaults-apply

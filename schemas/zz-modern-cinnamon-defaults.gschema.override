@@ -18,3 +18,24 @@ panel-zone-icon-sizes='[{"panelId":1,"left":0,"center":0,"right":24}]'
 panel-zone-symbolic-icon-sizes='[{"panelId":1,"left":28,"center":28,"right":16}]'
 panel-zone-text-sizes='[{"panelId":1,"left":0,"center":0,"right":0}]'
 panel-edit-mode=false
+
+# Consistent all-dark desktop theming (ensures white symbolic tray icons and dark popups)
+[org.cinnamon.theme]
+name='Mint-Y-Dark-Teal'
+
+[org.cinnamon.desktop.interface]
+gtk-theme='Mint-Y-Dark-Teal'
+icon-theme='Mint-Y-Sand'
+cursor-theme='Bibata-Modern-Classic'
+
+[org.cinnamon.desktop.wm.preferences]
+theme='Mint-Y-Dark-Teal'
+
+[org.gnome.desktop.interface]
+gtk-theme='Mint-Y-Dark-Teal'
+icon-theme='Mint-Y-Sand'
+cursor-theme='Bibata-Modern-Classic'
+color-scheme='prefer-dark'
+
+[org.x.apps.portal]
+color-scheme='prefer-dark'

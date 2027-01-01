@@ -10,6 +10,7 @@ fi
 
 SPICES_SRC="$DATA_DIR/spices"
 DCONF_SRC="$DATA_DIR/dconf/panel-layout.dconf"
+THEME_DCONF_SRC="$DATA_DIR/dconf/theme.dconf"
 SPICES_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/cinnamon/spices"
 STATE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/modern-cinnamon-defaults"
 BACKUP_ROOT="$STATE_DIR/backups"
@@ -19,6 +20,7 @@ DRY_RUN=0
 DO_BACKUP=1
 APPLY_SPICES=1
 APPLY_LAYOUT=1
+APPLY_THEME=1
 RESTART_CINNAMON=0
 RUN_ONCE=0
 FORCE_APPLY=0
@@ -27,13 +29,16 @@ usage() {
     cat <<EOF
 Usage: $(basename "$0") [OPTIONS]
 
-Apply Modern Cinnamon Defaults (panel layout, enabled applets/extensions, and
-spice configuration files) to the current user's Cinnamon desktop.
+Apply Modern Cinnamon Defaults (panel layout, enabled applets/extensions,
+all-dark desktop theme, and spice configuration files) to the current user's
+Cinnamon desktop.
 
 Options:
   --dry-run       Show what would be done without making changes
   --spices-only   Only copy applet and extension JSON configuration files
   --layout-only   Only apply dconf panel layout and enabled spices list
+  --theme-only    Only apply all-dark desktop and tray theme settings
+  --no-theme      Skip applying dark theme settings
   --no-backup     Skip backing up existing settings before applying
   --once          Skip if defaults were already applied for this user
   --force         Apply even if the --once stamp file already exists
@@ -45,8 +50,10 @@ EOF
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --dry-run)      DRY_RUN=1 ;;
-        --spices-only)  APPLY_LAYOUT=0 ;;
-        --layout-only)  APPLY_SPICES=0 ;;
+        --spices-only)  APPLY_LAYOUT=0; APPLY_THEME=0 ;;
+        --layout-only)  APPLY_SPICES=0; APPLY_THEME=0 ;;
+        --theme-only)   APPLY_SPICES=0; APPLY_LAYOUT=0 ;;
+        --no-theme)     APPLY_THEME=0 ;;
         --no-backup)    DO_BACKUP=0 ;;
         --once)         RUN_ONCE=1 ;;
         --force)        FORCE_APPLY=1 ;;
@@ -85,6 +92,8 @@ if [[ $DO_BACKUP -eq 1 ]]; then
         mkdir -p "$BACKUP_DIR"
         if command -v dconf >/dev/null 2>&1; then
             dconf dump /org/cinnamon/ > "$BACKUP_DIR/cinnamon.dconf" || true
+            dconf dump /org/gnome/desktop/interface/ > "$BACKUP_DIR/gnome-interface.dconf" || true
+            dconf dump /org/x/apps/portal/ > "$BACKUP_DIR/xapps-portal.dconf" || true
         fi
         if [[ -d "$SPICES_DEST" ]]; then
             cp -a "$SPICES_DEST" "$BACKUP_DIR/spices"
@@ -118,6 +127,19 @@ if [[ $APPLY_LAYOUT -eq 1 ]]; then
     else
         dconf load /org/cinnamon/ < "$DCONF_SRC"
         echo "Applied panel layout and enabled applets/extensions via dconf."
+    fi
+fi
+
+if [[ $APPLY_THEME -eq 1 && -f "$THEME_DCONF_SRC" ]]; then
+    if ! command -v dconf >/dev/null 2>&1; then
+        echo "Error: dconf command not found. Install dconf-cli and retry." >&2
+        exit 1
+    fi
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "[dry-run] Would load $THEME_DCONF_SRC into /"
+    else
+        dconf load / < "$THEME_DCONF_SRC"
+        echo "Applied all-dark desktop and tray icon theme settings via dconf."
     fi
 fi
 

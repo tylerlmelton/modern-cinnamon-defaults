@@ -4,6 +4,10 @@ Curated default Cinnamon desktop configuration providing a modern bottom-panel l
 
 ## What's Included
 
+### Theme Defaults
+- Consistent all-dark desktop (`Mint-Y-Dark-Teal` for Cinnamon, GTK, and window borders; `Mint-Y-Sand` icons; `Bibata-Modern-Classic` cursor)
+- `color-scheme='prefer-dark'` on both `org.gnome.desktop.interface` and `org.x.apps.portal` so Fluent popups stay dark and symbolic tray icons render in white
+
 ### Panel Layout
 - Single bottom panel (`1:0:bottom`), height `44px`, autohide disabled
 - Zone icon sizing: right-zone `24px`, symbolic icons `28px` (left/center) and `16px` (right)
