@@ -2,7 +2,9 @@ Source: modern-cinnamon-defaults
 Section: x11
 Priority: optional
 Maintainer: Tyler Melton <tylerlmelton@gmail.com>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends:
+ debhelper-compat (= 13),
+ python3 <!nocheck>
 Standards-Version: 4.7.0
 Homepage: https://github.com/tylerlmelton/modern-cinnamon-defaults
 Vcs-Browser: https://github.com/tylerlmelton/modern-cinnamon-defaults
