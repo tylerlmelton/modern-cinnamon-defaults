@@ -1,3 +1,10 @@
+modern-cinnamon-defaults (1.0.2) resolute; urgency=medium
+
+  * Add --once and --force stamp-file support to modern-cinnamon-defaults-apply
+    (~/.config/modern-cinnamon-defaults/.applied).
+
+ -- Tyler Melton <tylerlmelton@gmail.com>  Thu, 31 Dec 2026 20:06:00 -0600
+
 modern-cinnamon-defaults (1.0.1) resolute; urgency=medium
 
   * Add python3 <!nocheck> to Build-Depends so Launchpad sbuild chroots can

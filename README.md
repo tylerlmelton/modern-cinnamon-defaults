@@ -72,7 +72,7 @@ dpkg-buildpackage -us -uc
    ```
 3. Upload to your PPA:
    ```bash
-   dput ppa:<your-launchpad-id>/<your-ppa-name> ../modern-cinnamon-defaults_1.0.1_source.changes
+   dput ppa:<your-launchpad-id>/<your-ppa-name> ../modern-cinnamon-defaults_1.0.2_source.changes
    ```
 
 ## Refreshing Captured Settings
